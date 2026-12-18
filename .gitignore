@@ -1,0 +1,22 @@
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Claude local
+.claude/settings.local.json
+
+# Build
+dist/
+__pycache__/
+*.pyc
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

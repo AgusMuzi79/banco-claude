@@ -1,0 +1,42 @@
+name: validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar estructura, skills y plugins
+        run: python3 scripts/validar.py
+
+      - name: Buscar secretos
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  empaquetar:
+    needs: validar
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Empaquetar skills para claude.ai
+        run: python3 scripts/empaquetar_skills.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skills-zip
+          path: dist/*.zip

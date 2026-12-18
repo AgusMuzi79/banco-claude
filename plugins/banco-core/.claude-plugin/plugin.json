@@ -1,0 +1,8 @@
+{
+  "name": "banco-core",
+  "description": "Herramientas base del banco: crear skills con las convenciones, /nueva-skill y agente revisor",
+  "version": "0.1.0",
+  "author": {
+    "name": "AgusMuzi79"
+  }
+}

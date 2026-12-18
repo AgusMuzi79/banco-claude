@@ -1,0 +1,10 @@
+# Quién revisa qué. Cada uno se suma para sus carpetas.
+# Sintaxis: <ruta> @usuario-github
+
+*                         @AgusMuzi79
+/plugins/banco-core/      @AgusMuzi79
+/personal/agus/           @AgusMuzi79
+
+# Ejemplos para cuando se sumen los demás:
+# /personal/fulano/       @fulano
+# /plugins/dev-flutter/   @fulano @AgusMuzi79
