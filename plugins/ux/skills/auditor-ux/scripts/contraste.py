@@ -11,7 +11,7 @@ Uso:
 Si el color de frente tiene transparencia, se mezcla sobre el fondo antes de
 medir. El fondo tiene que ser opaco.
 
-Con --size (en px) indica si el texto califica como "grande" (>= 24px normal, o
+Con --size (en px, mayor que 0) indica si el texto califica como "grande" (>= 24px normal, o
 >= 18.66px bold), que baja el umbral AA de 4.5:1 a 3:1.
 
 Sin argumentos, corre una batería de ejemplos de referencia.
@@ -96,6 +96,14 @@ def contrast_ratio(c1, c2):
     return (lighter + 0.05) / (darker + 0.05)
 
 
+def parse_size(text):
+    """Tamano en px: numero finito y mayor que 0. Si no, ValueError."""
+    size = float(text)
+    if not math.isfinite(size) or size <= 0:
+        raise ValueError(f"tamano invalido: {text!r} (tiene que ser un numero de px mayor que 0)")
+    return size
+
+
 def is_large_text(size_px, bold):
     """WCAG: 18pt = 24px normal, 14pt bold = 18.66px bold."""
     if size_px is None:
@@ -178,9 +186,9 @@ def main():
     if "--size" in args:
         i = args.index("--size")
         try:
-            size = float(args[i + 1])
+            size = parse_size(args[i + 1])
         except (IndexError, ValueError):
-            print("--size necesita un numero en px")
+            print("--size necesita un numero de px mayor que 0")
             sys.exit(1)
         del args[i:i + 2]
 

@@ -1,8 +1,10 @@
 """Tests de contraste.py. Correr con: python -m unittest discover -s <carpeta de scripts>."""
 
 import io
+import sys
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 import contraste as c
 
@@ -62,6 +64,32 @@ class Formatting(unittest.TestCase):
             c.report("#767676", "#fff")
         self.assertIn("SC 1.4.11", out.getvalue())
         self.assertNotIn("2.4.11", out.getvalue())
+
+
+class Size(unittest.TestCase):
+    def test_valid_size_is_parsed(self):
+        self.assertEqual(c.parse_size("20"), 20.0)
+        self.assertEqual(c.parse_size("18.66"), 18.66)
+
+    def test_nonsense_size_is_rejected(self):
+        for bad in ("0", "-5", "inf", "-inf", "nan", "abc", ""):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                c.parse_size(bad)
+
+    def test_large_text_thresholds(self):
+        self.assertTrue(c.is_large_text(24, False))
+        self.assertFalse(c.is_large_text(23.9, False))
+        self.assertTrue(c.is_large_text(18.66, True))
+        self.assertFalse(c.is_large_text(18.6, True))
+
+    def test_cli_rejects_infinite_size(self):
+        out = io.StringIO()
+        argv = ["contraste.py", "#777", "#fff", "--size", "inf"]
+        with mock.patch.object(sys, "argv", argv), redirect_stdout(out):
+            with self.assertRaises(SystemExit) as cm:
+                c.main()
+        self.assertEqual(cm.exception.code, 1)
+        self.assertNotIn("PASA", out.getvalue())
 
 
 if __name__ == "__main__":
