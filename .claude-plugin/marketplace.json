@@ -16,6 +16,42 @@
       "author": {
         "name": "AgusMuzi79"
       }
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Desarrollo: código Python pragmático (escribir, revisar, testear) y decisiones de arquitectura y stack para proyectos de software",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
+    },
+    {
+      "name": "producto",
+      "source": "./plugins/producto",
+      "description": "Producto: captura de requerimientos (user stories, backlog, MVP) y pricing de apps, webs y SaaS para el mercado argentino",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
+    },
+    {
+      "name": "ux",
+      "source": "./plugins/ux",
+      "description": "UX: auditoría estricta de UX, UI y accesibilidad (Nielsen, leyes de UX, WCAG 2.2 AA, patrones oscuros) con fixes concretos",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
+    },
+    {
+      "name": "escritura",
+      "source": "./plugins/escritura",
+      "description": "Escritura: humaniza texto en español que suena a IA, respetando la voz y la variedad de quien lo firma",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
     }
   ]
 }
