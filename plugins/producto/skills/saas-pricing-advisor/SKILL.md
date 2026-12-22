@@ -37,10 +37,10 @@ Si falta alguno de estos datos, preguntar antes de seguir.
 
 **Siempre hacer web_search** con queries como:
 - `"precio desarrollo app móvil React Native Argentina {año_actual}"`
-- `"freelance desarrollo web Argentina tarifa 2025"`
+- `"freelance desarrollo web Argentina tarifa {año_actual}"`
 - `"software factory app iOS Android Argentina costo"`
 
-Clasificar resultados en tres categorías:
+Clasificar resultados en cuatro categorías:
 | Tier | Perfil | Rango típico USD |
 |---|---|---|
 | Software factory | Equipo, SLA, proceso | USD 15.000 – 50.000 |
@@ -60,7 +60,7 @@ Derivar el precio del PRD, no del aire:
 - 7+ módulos, integraciones externas, roles complejos: USD 4.000–10.000+
 
 **Ajustes:**
-- Primera venta: -30 a -40% del precio de mercado para el perfil
+- Primera venta: el tier "Primera venta / junior" ya trae el descuento. No restes otro 30–40% encima: si el dev tiene más nivel que ese tier pero es su primera venta comercial, partí del rango semi-senior y aplicá -30 a -40% una sola vez
 - Deadline ajustado (< 2 meses): +15% riesgo
 - Integración con APIs externas (pagos, redes sociales): +USD 200–500 por integración
 - Uso de agentes de IA en desarrollo: puede compensar falta de experiencia, no necesariamente baja el precio
@@ -78,8 +78,9 @@ Los costos operativos NUNCA son ganancia del dev. Siempre listarlos por separado
 | Google Play | USD 25 único |
 | Supabase (hosting) | USD 0–25/mes |
 | Expo EAS Build | USD 0–29/mes |
-| Claude Max (si se usa para dev) | USD 100–200/mes |
-| **Total estimado anual** | **USD 500–1.000** |
+| **Total primer año** | **USD ~125–775** (Google Play se paga una sola vez) |
+
+Las herramientas del dev (Claude Max u otras suscripciones de IA, USD 100–200/mes) **no** son costo operativo del cliente: son un costo del dev y se cubren con los honorarios. No las sumes en esta tabla.
 
 **Stack típico web (Next.js + Vercel + DB):**
 | Componente | Costo |
@@ -87,7 +88,7 @@ Los costos operativos NUNCA son ganancia del dev. Siempre listarlos por separado
 | Dominio | USD 10–15/año |
 | Vercel/Netlify | USD 0–20/mes |
 | Base de datos (PlanetScale, Supabase, etc.) | USD 0–25/mes |
-| **Total estimado anual** | **USD 200–600** |
+| **Total estimado anual** | **USD ~10–555** |
 
 Recomendar que las cuentas de stores y dominio las cree el cliente a nombre propio.
 
