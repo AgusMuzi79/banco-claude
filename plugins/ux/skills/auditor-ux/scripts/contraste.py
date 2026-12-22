@@ -6,6 +6,10 @@ Uso:
     python contraste.py "#8A8A8A" "#F0F0F0"
     python contraste.py "rgb(138,138,138)" white
     python contraste.py "#333" "#fff" --size 20 --bold
+    python contraste.py "rgba(0,0,0,0.6)" white
+
+Si el color de frente tiene transparencia, se mezcla sobre el fondo antes de
+medir. El fondo tiene que ser opaco.
 
 Con --size (en px) indica si el texto califica como "grande" (>= 24px normal, o
 >= 18.66px bold), que baja el umbral AA de 4.5:1 a 3:1.
@@ -13,6 +17,7 @@ Con --size (en px) indica si el texto califica como "grande" (>= 24px normal, o
 Sin argumentos, corre una batería de ejemplos de referencia.
 """
 
+import math
 import re
 import sys
 
@@ -24,25 +29,56 @@ NAMED = {
 }
 
 
+_NUM = r"(\d*\.?\d+)"
+_RGB = re.compile(
+    rf"rgba?\(\s*{_NUM}\s*[,\s]\s*{_NUM}\s*[,\s]\s*{_NUM}"
+    rf"(?:\s*[,/]\s*{_NUM}(%?))?\s*\)"
+)
+
+
 def parse_color(s):
-    """Acepta #rgb, #rrggbb, rgb(r,g,b), rgba(...), o un nombre CSS básico."""
+    """Devuelve (r, g, b, alpha). Acepta #rgb, #rgba, #rrggbb, #rrggbbaa,
+    rgb()/rgba() (con comas o con espacios y /) o un nombre CSS basico."""
     s = s.strip().lower()
 
     if s in NAMED:
-        return NAMED[s]
+        return (*NAMED[s], 1.0)
 
-    m = re.match(r"rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)", s)
+    m = _RGB.fullmatch(s)
     if m:
-        return tuple(int(round(float(g))) for g in m.groups())
+        r, g, b, a, pct = m.groups()
+        rgb = tuple(int(round(float(x))) for x in (r, g, b))
+        if any(x > 255 for x in rgb):
+            raise ValueError(f"Los canales RGB van de 0 a 255: {s!r}")
+        alpha = 1.0 if a is None else float(a) / (100 if pct else 1)
+        if alpha > 1:
+            raise ValueError(f"El alpha va de 0 a 1 (o de 0% a 100%): {s!r}")
+        return (*rgb, alpha)
 
-    h = s.lstrip("#")
-    if len(h) == 3:
-        h = "".join(c * 2 for c in h)
-    if len(h) == 8:  # #rrggbbaa -> se ignora el alpha
-        h = h[:6]
-    if len(h) != 6 or not re.fullmatch(r"[0-9a-f]{6}", h):
+    h = s[1:] if s.startswith("#") else s
+    if len(h) in (3, 4):
+        h = "".join(ch * 2 for ch in h)
+    if len(h) not in (6, 8) or not re.fullmatch(r"[0-9a-f]+", h):
         raise ValueError(f"No pude interpretar el color: {s!r}")
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    rgb = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    alpha = round(int(h[6:8], 16) / 255, 4) if len(h) == 8 else 1.0
+    return (*rgb, alpha)
+
+
+def resolve_colors(fg, bg):
+    """Parsea frente y fondo y devuelve los RGB opacos que se ven en pantalla.
+
+    Si el frente es translucido se mezcla sobre el fondo. Si el fondo es
+    translucido no se puede saber que hay debajo, asi que se rechaza.
+    """
+    *fg_rgb, fg_a = parse_color(fg)
+    *bg_rgb, bg_a = parse_color(bg)
+    if bg_a < 1:
+        raise ValueError(
+            "El fondo tiene transparencia: pasá el color opaco que queda en pantalla."
+        )
+    blended = tuple(int(round(f * fg_a + b * (1 - fg_a))) for f, b in zip(fg_rgb, bg_rgb))
+    return blended, tuple(bg_rgb)
 
 
 def relative_luminance(rgb):
@@ -67,8 +103,18 @@ def is_large_text(size_px, bold):
     return size_px >= 18.66 if bold else size_px >= 24
 
 
+def fmt_ratio(ratio):
+    """Trunca a 2 decimales: WCAG no redondea, asi que 4.497 tiene que verse 4.49."""
+    return f"{math.floor(ratio * 100) / 100:.2f}"
+
+
+def fmt_gap(threshold, ratio):
+    """Lo que falta para el umbral, redondeado hacia arriba (nunca 0.00 si falla)."""
+    return f"{max(math.ceil((threshold - ratio) * 100) / 100, 0.01):.2f}"
+
+
 def report(fg, bg, size_px=None, bold=False):
-    c1, c2 = parse_color(fg), parse_color(bg)
+    c1, c2 = resolve_colors(fg, bg)
     ratio = contrast_ratio(c1, c2)
     large = is_large_text(size_px, bold)
 
@@ -79,7 +125,7 @@ def report(fg, bg, size_px=None, bold=False):
     if size_px:
         kind = "grande" if large else "normal"
         print(f"  Texto de {size_px}px{' bold' if bold else ''} -> cuenta como texto {kind}")
-    print(f"  Ratio de contraste: {ratio:.2f}:1\n")
+    print(f"  Ratio de contraste: {fmt_ratio(ratio)}:1\n")
 
     text_aa = 3.0 if large else 4.5
     text_aaa = 4.5 if large else 7.0
@@ -87,13 +133,13 @@ def report(fg, bg, size_px=None, bold=False):
     checks = [
         (f"Texto AA (SC 1.4.3)", text_aa),
         (f"Texto AAA (SC 1.4.6)", text_aaa),
-        ("Componentes UI / iconos / foco (SC 1.4.11, 2.4.11)", 3.0),
+        ("Componentes UI / iconos / indicador de foco (SC 1.4.11)", 3.0),
     ]
 
     for label, threshold in checks:
         ok = ratio >= threshold
         mark = "PASA" if ok else "FALLA"
-        gap = "" if ok else f"  (faltan {threshold - ratio:.2f} puntos)"
+        gap = "" if ok else f"  (faltan {fmt_gap(threshold, ratio)} puntos)"
         print(f"  [{mark:5}] {label} — minimo {threshold}:1{gap}")
 
     print()
