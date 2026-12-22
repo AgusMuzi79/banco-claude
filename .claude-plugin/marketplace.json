@@ -34,6 +34,15 @@
       "author": {
         "name": "AgusMuzi79"
       }
+    },
+    {
+      "name": "ux",
+      "source": "./plugins/ux",
+      "description": "UX: auditoría estricta de UX, UI y accesibilidad (Nielsen, leyes de UX, WCAG 2.2 AA, patrones oscuros) con fixes concretos",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
     }
   ]
 }
