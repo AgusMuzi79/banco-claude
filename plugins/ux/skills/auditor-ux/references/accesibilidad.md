@@ -19,7 +19,7 @@ la lista completa de 87 — es la lista de lo que vas a encontrar roto.
 | Texto normal (< 18pt, o < 14pt bold) | **4.5:1** | SC 1.4.3 (AA) |
 | Texto grande (≥ 18pt, o ≥ 14pt bold) | **3:1** | SC 1.4.3 (AA) |
 | Componentes de UI: bordes de input, íconos informativos, indicadores de estado | **3:1** | SC 1.4.11 (AA) |
-| Indicador de foco vs. el color adyacente | **3:1** | SC 2.4.11 (AA) |
+| Indicador de foco vs. el color adyacente | **3:1** | SC 1.4.11 (AA) |
 | Texto normal — nivel AAA | 7:1 | SC 1.4.6 (AAA) |
 
 **Verificá siempre con `scripts/contraste.py`.** Nunca estimes a ojo: un gris que parece
@@ -64,8 +64,14 @@ Auditá: íconos de acción en tablas, botones de cerrar en modales, checkboxes,
   y el tab sigue el DOM.
 - **SC 2.4.7 (AA):** el foco es visible. `outline: none` sin reemplazo es una violación
   directa y es el error más común del código front-end. S3.
-- **SC 2.4.11 Focus Appearance (AA, nuevo en 2.2):** el indicador de foco necesita área
-  mínima y 3:1 de contraste contra los estados adyacentes.
+- **SC 2.4.11 Focus Not Obscured (Minimum) (AA, nuevo en 2.2):** el elemento con foco no
+  puede quedar totalmente tapado por contenido propio de la página: headers o footers
+  sticky, banners de cookies, chats flotantes. Se arregla con `scroll-padding` o
+  `scroll-margin`. S3.
+- **SC 2.4.13 Focus Appearance (AAA, nuevo en 2.2):** el indicador de foco tiene un área
+  mínima (como un borde de 2px CSS alrededor del elemento) y 3:1 entre el estado con foco y
+  sin foco. No es exigible para AA, pero es la mejor guía para diseñar el indicador. El 3:1
+  del indicador contra lo que lo rodea sí es AA, por SC 1.4.11.
 - **SC 2.5.7 Dragging Movements (AA, nuevo en 2.2):** toda funcionalidad que requiera
   arrastrar necesita una alternativa de un solo puntero. Kanbans, listas reordenables,
   sliders, mapas: hacen falta botones o inputs alternativos.

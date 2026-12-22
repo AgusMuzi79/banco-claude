@@ -1,5 +1,9 @@
 # Changelog — ux
 
+## 0.1.2 — 2026-12-22
+
+- `references/accesibilidad.md`: corrige los criterios de foco de WCAG 2.2. El contraste del indicador es SC 1.4.11 (AA); SC 2.4.11 es "Focus Not Obscured (Minimum)" (AA) y "Focus Appearance" es SC 2.4.13 (AAA).
+
 ## 0.1.1 — 2026-12-22
 
 - `contraste.py`: valida rango 0-255 y alpha, rechaza texto sobrante, mezcla el frente translúcido sobre el fondo (antes descartaba el alpha) y rechaza fondos translúcidos.
