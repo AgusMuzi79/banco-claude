@@ -25,6 +25,15 @@
       "author": {
         "name": "AgusMuzi79"
       }
+    },
+    {
+      "name": "producto",
+      "source": "./plugins/producto",
+      "description": "Producto: captura de requerimientos (user stories, backlog, MVP) y pricing de apps, webs y SaaS para el mercado argentino",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
     }
   ]
 }
