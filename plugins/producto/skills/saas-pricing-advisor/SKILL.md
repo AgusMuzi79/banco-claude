@@ -167,7 +167,7 @@ Para los documentos PDF/DOCX usar el skill `docx` junto con LibreOffice para exp
 
 ---
 
-## Consideraciones especiales para Argentina 2025–2026
+## Consideraciones especiales para Argentina
 
 - **Siempre cotizar en USD**. Los proyectos que se cotizan en pesos pierden valor durante el desarrollo.
 - **Cláusula TC Banco Nación** es la referencia más neutral y conocida para clientes no financieros.
