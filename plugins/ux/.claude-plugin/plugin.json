@@ -1,7 +1,7 @@
 {
   "name": "ux",
   "description": "UX: auditoría estricta de UX, UI y accesibilidad (Nielsen, leyes de UX, WCAG 2.2 AA, patrones oscuros) con fixes concretos",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "AgusMuzi79"
   }
