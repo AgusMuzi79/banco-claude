@@ -16,6 +16,15 @@
       "author": {
         "name": "AgusMuzi79"
       }
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Desarrollo: código Python pragmático (escribir, revisar, testear) y decisiones de arquitectura y stack para proyectos de software",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
     }
   ]
 }
