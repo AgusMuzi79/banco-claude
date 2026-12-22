@@ -43,6 +43,15 @@
       "author": {
         "name": "AgusMuzi79"
       }
+    },
+    {
+      "name": "escritura",
+      "source": "./plugins/escritura",
+      "description": "Escritura: humaniza texto en español que suena a IA, respetando la voz y la variedad de quien lo firma",
+      "version": "0.1.0",
+      "author": {
+        "name": "AgusMuzi79"
+      }
     }
   ]
 }
