@@ -1,5 +1,9 @@
 # Changelog — ux
 
+## 0.1.3 — 2026-12-22
+
+- `references/leyes-ux.md`: resuelve la contradicción sobre cuál agrupador de Gestalt es "el más fuerte". La conectividad uniforme le gana a la proximidad, y la proximidad a la similitud. Suma la guía de auditoría que le faltaba a la conectividad uniforme.
+
 ## 0.1.2 — 2026-12-22
 
 - `references/accesibilidad.md`: corrige los criterios de foco de WCAG 2.2. El contraste del indicador es SC 1.4.11 (AA); SC 2.4.11 es "Focus Not Obscured (Minimum)" (AA) y "Focus Appearance" es SC 2.4.13 (AAA).

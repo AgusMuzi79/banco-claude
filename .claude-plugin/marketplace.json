@@ -30,7 +30,7 @@
       "name": "producto",
       "source": "./plugins/producto",
       "description": "Producto: captura de requerimientos (user stories, backlog, MVP) y pricing de apps, webs y SaaS para el mercado argentino",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "AgusMuzi79"
       }
@@ -39,7 +39,7 @@
       "name": "ux",
       "source": "./plugins/ux",
       "description": "UX: auditoría estricta de UX, UI y accesibilidad (Nielsen, leyes de UX, WCAG 2.2 AA, patrones oscuros) con fixes concretos",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "AgusMuzi79"
       }
