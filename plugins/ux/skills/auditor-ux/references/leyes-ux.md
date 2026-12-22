@@ -16,8 +16,8 @@ El principio de fondo: la mente organiza lo que ve en unidades antes de que el u
 nada. Si el agrupamiento visual no coincide con el agrupamiento lógico, la interfaz miente y
 el usuario tiene que corregirla con esfuerzo consciente. **Esa discrepancia es el hallazgo.**
 
-**Ley de proximidad** — Los objetos cercanos se perciben como grupo. Es el más fuerte de
-todos: la proximidad le gana a la similitud de color y de forma.
+**Ley de proximidad** — Los objetos cercanos se perciben como grupo. Le gana a la similitud
+de color y de forma; solo la conectividad uniforme (más abajo) le gana a ella.
 → Auditá: ¿el label está más cerca de su campo que del campo de arriba? ¿El espaciado entre
 grupos es mayor que dentro de cada grupo? Si no, es un hallazgo aunque "se vea prolijo".
 
@@ -32,7 +32,9 @@ demasiadas cajas anidadas destruyen la jerarquía.
 
 **Ley de conectividad uniforme** — Los elementos conectados visualmente (una línea, un fondo
 compartido, un color) se perciben como más relacionados que los meramente cercanos. Es el
-agrupador más fuerte de todos.
+agrupador más fuerte: le gana incluso a la proximidad.
+→ Auditá: una línea o un fondo que une elementos que no tienen relación es un hallazgo, aunque
+el espaciado esté bien.
 
 **Ley de Prägnanz** — La gente interpreta las imágenes ambiguas o complejas de la forma más
 simple posible, porque es la interpretación que menos esfuerzo cognitivo requiere.
